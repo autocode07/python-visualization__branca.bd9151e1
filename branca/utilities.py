@@ -75,8 +75,8 @@ def linear_gradient(hexList, nColors):
         base = 16
 
         fraction = float(i) / (length - 1)
-        raynge = int(finish, base) - int(start, base)
-        thex = hex(int(int(start, base) + fraction * raynge)).split('x')[-1]
+        raynge = int(start, base) - int(finish, base)
+        thex = hex(int(fraction * raynge + int(start, base))).split('x')[-1]
         if len(thex) != 2:
             thex = '0' + thex
         return thex
