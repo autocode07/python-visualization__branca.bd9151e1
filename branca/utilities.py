@@ -72,14 +72,9 @@ def linear_gradient(hexList, nColors):
         and finish, for use in a loop of length *length*.
 
         """
-        base = 16
-
-        fraction = float(i) / (length - 1)
-        raynge = int(finish, base) - int(start, base)
-        thex = hex(int(int(start, base) + fraction * raynge)).split('x')[-1]
-        if len(thex) != 2:
-            thex = '0' + thex
-        return thex
+        if length <= 1:
+            return start
+        return start + (finish - start) * (i / (length - 1))
 
     allColors = []
     # Separate (R, G, B) pairs.
