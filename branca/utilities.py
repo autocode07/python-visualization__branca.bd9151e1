@@ -375,13 +375,16 @@ def _locations_mirror(x):
     [[[2, 1], [4, 3]], [6, 5], [8, 7]]
 
     """
-    if hasattr(x, '__iter__'):
-        if hasattr(x[0], '__iter__'):
-            return list(map(_locations_mirror, x))
-        else:
-            return list(x[::-1])
-    else:
-        return x
+    # Base case: if x is a list of exactly 2 elements (a point), mirror it
+    if isinstance(x, list) and len(x) == 2 and all(isinstance(coord, (int, float)) for coord in x):
+        return [x[1], x[0]]
+    
+    # Recursive case: if x is a list, apply mirroring to each element
+    if isinstance(x, list):
+        return [_locations_mirror(item) for item in x]
+    
+    # If x is not a list, return it as is
+    return x
 
 
 def _locations_tolist(x):
