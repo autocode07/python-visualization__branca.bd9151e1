@@ -394,7 +394,10 @@ def _locations_tolist(x):
 
 
 def none_min(x, y):
-    if x is None:
+    """TODO: Implement this function"""
+    if x is None and y is None:
+        return None
+    elif x is None:
         return y
     elif y is None:
         return x
