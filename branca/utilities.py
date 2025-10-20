@@ -66,39 +66,64 @@ def linear_gradient(hexList, nColors):
     >>> linear_gradient([(0, 0, 0), (255, 0, 0), (255, 255, 0)], 100)
 
     """
-    def _scale(start, finish, length, i):
-        """
-        Return the value correct value of a number that is in between start
-        and finish, for use in a loop of length *length*.
-
-        """
-        base = 16
-
-        fraction = float(i) / (length - 1)
-        raynge = int(finish, base) - int(start, base)
-        thex = hex(int(int(start, base) + fraction * raynge)).split('x')[-1]
-        if len(thex) != 2:
-            thex = '0' + thex
-        return thex
-
-    allColors = []
-    # Separate (R, G, B) pairs.
-    for start, end in zip(hexList[:-1], hexList[1:]):
-        # Linearly intepolate between pair of hex ###### values and
-        # add to list.
-        nInterpolate = 765
-        for index in range(nInterpolate):
-            r = _scale(start[1:3], end[1:3], nInterpolate, index)
-            g = _scale(start[3:5], end[3:5], nInterpolate, index)
-            b = _scale(start[5:7], end[5:7], nInterpolate, index)
-            allColors.append(''.join(['#', r, g, b]))
-
-    # Pick only nColors colors from the total list.
+    if not hexList or nColors <= 0:
+        return []
+    
+    if nColors == 1:
+        # If only one color requested, return the first color
+        if isinstance(hexList[0], tuple):
+            r, g, b = hexList[0]
+            return ['#%02x%02x%02x' % (int(r), int(g), int(b))]
+        else:
+            return [hexList[0]]
+    
+    # Convert hex codes to RGB tuples if needed
+    rgb_colors = []
+    for color in hexList:
+        if isinstance(color, tuple):
+            rgb_colors.append(color)
+        else:
+            # Assume it's a hex code, convert to RGB
+            hex_color = color.lstrip('#')
+            if len(hex_color) == 6:
+                rgb_colors.append(tuple(int(hex_color[i:i+2], 16) for i in (0, 2, 4)))
+            else:
+                raise ValueError(f"Invalid hex color: {color}")
+    
+    if len(rgb_colors) == 1:
+        # If only one color in the list, return that color repeated
+        r, g, b = rgb_colors[0]
+        hex_color = '#%02x%02x%02x' % (int(r), int(g), int(b))
+        return [hex_color] * nColors
+    
     result = []
-    for counter in range(nColors):
-        fraction = float(counter) / (nColors - 1)
-        index = int(fraction * (len(allColors) - 1))
-        result.append(allColors[index])
+    segments = len(rgb_colors) - 1
+    
+    for i in range(nColors):
+        # Calculate position along the entire gradient (0 to segments)
+        position = i * segments / (nColors - 1) if nColors > 1 else 0
+        
+        # Find which segment we're in
+        segment = int(position)
+        if segment >= segments:
+            segment = segments - 1
+            local_position = 1.0
+        else:
+            local_position = position - segment
+        
+        # Get the two colors to interpolate between
+        color1 = rgb_colors[segment]
+        color2 = rgb_colors[segment + 1]
+        
+        # Interpolate between the two colors
+        r = color1[0] + (color2[0] - color1[0]) * local_position
+        g = color1[1] + (color2[1] - color1[1]) * local_position
+        b = color1[2] + (color2[2] - color1[2]) * local_position
+        
+        # Convert to hex and add to result
+        hex_color = '#%02x%02x%02x' % (int(round(r)), int(round(g)), int(round(b)))
+        result.append(hex_color)
+    
     return result
 
 
