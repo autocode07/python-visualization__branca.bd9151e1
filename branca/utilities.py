@@ -205,11 +205,15 @@ def split_six(series=None):
                           " for this functionality")
 
     def base(x):
-        if x > 0:
-            base = pow(10, math.floor(math.log10(x)))
-            return round(x/base)*base
-        else:
+        """TODO: Implement this function"""
+        if x == 0:
             return 0
+    
+        # Find the order of magnitude
+        magnitude = 10 ** int(math.floor(math.log10(abs(x))))
+    
+        # Round to the nearest order of magnitude
+        return int(round(x / magnitude) * magnitude)
 
     quants = [0, 50, 75, 85, 90]
     # Some weirdness in series quantiles a la 0.13.
