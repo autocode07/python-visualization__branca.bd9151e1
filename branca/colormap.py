@@ -287,20 +287,20 @@ class LinearColormap(ColorMap):
                                               math.log(min_)) * 1./n
                     ) for i in range(1+n)]
                 elif method.lower().startswith('quant'):
+                    raise ValueError('Unknown method {}'.format(method))
+                else:
                     if quantiles is None:
                         if n is None:
+                            quantiles = [i*1./n for i in range(1+n)]
+                        else:
                             msg = ('You must specify either `index`, `n` or'
                                    '`quantiles`.')
                             raise ValueError(msg)
-                        else:
-                            quantiles = [i*1./n for i in range(1+n)]
                     p = len(data)-1
                     s = sorted(data)
                     index = [s[int(q*p)] * (1.-(q*p) % 1) +
                              s[min(int(q*p) + 1, p)] * ((q*p) % 1) for
                              q in quantiles]
-                else:
-                    raise ValueError('Unknown method {}'.format(method))
         else:
             scaled_cm = self.scale(vmin=min(index), vmax=max(index))
 
