@@ -357,18 +357,6 @@ class StepColormap(ColorMap):
         Values higher than `vmax` will be bound directly to `colors[-1]`.
 
     """
-    def __init__(self, colors, index=None, vmin=0., vmax=1., caption=""):
-        super(StepColormap, self).__init__(vmin=vmin, vmax=vmax,
-                                           caption=caption)
-
-        n = len(colors)
-        if n < 1:
-            raise ValueError('You must provide at least 1 colors.')
-        if index is None:
-            self.index = [vmin + (vmax-vmin)*i*1./n for i in range(n+1)]
-        else:
-            self.index = [x for x in index]
-        self.colors = [_parse_color(x) for x in colors]
 
     def rgba_floats_tuple(self, x):
         """
@@ -383,6 +371,18 @@ class StepColormap(ColorMap):
 
         i = len([u for u in self.index if u < x])  # 0 < i < n.
         return tuple(self.colors[i-1])
+    def __init__(self, colors, index=None, vmin=0., vmax=1., caption=""):
+        super(StepColormap, self).__init__(vmin=vmin, vmax=vmax,
+                                           caption=caption)
+
+        n = len(colors)
+        if n < 1:
+            raise ValueError('You must provide at least 1 colors.')
+        if index is None:
+            self.index = [vmin + (vmax-vmin)*i*1./n for i in range(n+1)]
+        else:
+            self.index = [x for x in index]
+        self.colors = [_parse_color(x) for x in colors]
 
     def to_linear(self, index=None):
         """
