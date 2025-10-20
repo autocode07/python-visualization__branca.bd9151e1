@@ -202,7 +202,7 @@ class LinearColormap(ColorMap):
         if self.index[i-1] < self.index[i]:
             p = (x - self.index[i-1])*1./(self.index[i]-self.index[i-1])
         elif self.index[i-1] == self.index[i]:
-            p = 1.
+            pass
         else:
             raise ValueError('Thresholds are not sorted.')
 
