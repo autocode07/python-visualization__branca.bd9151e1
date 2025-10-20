@@ -415,16 +415,16 @@ def iter_points(x):
     """Iterates over a list representing a feature, and returns a list of points,
     whatever the shape of the array (Point, MultiPolyline, etc).
     """
-    if isinstance(x, (list, tuple)):
-        if len(x):
-            if isinstance(x[0], (list, tuple)):
-                out = []
-                for y in x:
-                    out += iter_points(y)
-                return out
-            else:
-                return [x]
-        else:
-            return []
-    else:
-        raise ValueError('List/tuple type expected. Got {!r}.'.format(x))
+    if not hasattr(x, '__iter__') or isinstance(x, (str, bytes)):
+        return []
+    
+    # Check if this is a coordinate pair (point)
+    if len(x) == 2 and all(isinstance(coord, (int, float)) for coord in x):
+        return [list(x)]
+    
+    # If it's iterable but not a coordinate pair, recurse into it
+    points = []
+    for item in x:
+        points.extend(iter_points(item))
+    
+    return points
