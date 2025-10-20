@@ -318,17 +318,6 @@ class LinearColormap(ColorMap):
 
         return StepColormap(colors, index=index, vmin=index[0], vmax=index[-1])
 
-    def scale(self, vmin=0., vmax=1.):
-        """Transforms the colorscale so that the minimal and maximal values
-        fit the given parameters.
-        """
-        return LinearColormap(
-            self.colors,
-            index=[vmin + (vmax-vmin)*(x-self.vmin)*1./(self.vmax-self.vmin) for x in self.index],  # noqa
-            vmin=vmin,
-            vmax=vmax,
-            )
-
 
 class StepColormap(ColorMap):
     """Creates a ColorMap based on linear interpolation of a set of colors
