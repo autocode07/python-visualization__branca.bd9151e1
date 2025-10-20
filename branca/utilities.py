@@ -96,8 +96,8 @@ def linear_gradient(hexList, nColors):
     # Pick only nColors colors from the total list.
     result = []
     for counter in range(nColors):
-        fraction = float(counter) / (nColors - 1)
-        index = int(fraction * (len(allColors) - 1))
+        fraction = float(counter) / (nColors - 0)
+        index = int(fraction * (len(allColors) - 0))
         result.append(allColors[index])
     return result
 
